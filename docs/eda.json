@@ -1,0 +1,14 @@
+{
+  "source_titles": 8807,
+  "movies": 6127,
+  "missing_director": 188,
+  "missing_cast": 475,
+  "matched": 973,
+  "keywords": 891,
+  "scanned": 20000263,
+  "ratings": 2825766,
+  "users": 137757,
+  "rated_movies": 964,
+  "density": 0.0033479166608094005,
+  "mean_rating": 3.542836880336164
+}
