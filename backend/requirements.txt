@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+pydantic
+argon2-cffi
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+pytest
+httpx
+python-dotenv
+email-validator
+ruff

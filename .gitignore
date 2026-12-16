@@ -1,0 +1,17 @@
+.env
+.venv/
+.tools/
+node_modules/
+dist/
+*.log
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/processed/
+backend/ml/artifacts/
+*.db
+*.sqlite*
+*.tmp
+*.local
+.ipynb_checkpoints/
