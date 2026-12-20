@@ -18,6 +18,12 @@ from dotenv import load_dotenv
 
 load_dotenv()
 url = os.environ["DATABASE_URL"].replace("postgresql://", "postgresql+psycopg://", 1)
+# SQLAlchemy treats the first unescaped @ as the host delimiter.
+# Preserve existing percent escapes and leave the query string intact.
+if url.startswith("postgresql+psycopg://"):
+    base, sep, query = url.partition("?")
+    credentials, delim, address = base.rpartition("@")
+    url = credentials.replace("@", "%40") + delim + address + sep + query
 postgres = url.startswith("postgresql+psycopg://")
 options = dict(pool_size=3, max_overflow=1, pool_recycle=900,
                connect_args={"sslmode": "require", "prepare_threshold": None}) if postgres else {}
