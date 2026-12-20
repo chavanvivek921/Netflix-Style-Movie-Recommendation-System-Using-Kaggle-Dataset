@@ -1,8 +1,3 @@
-databases:
-  - name: reelwise-db
-    plan: free
-    region: oregon
-    ipAllowList: []
 services:
   - type: web
     name: reelwise-921
@@ -14,9 +9,7 @@ services:
     healthCheckPath: /healthz
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: reelwise-db
-          property: connectionString
+        sync: false
       - key: COOKIE_SECURE
         value: "true"
       - key: POSTER_BASE

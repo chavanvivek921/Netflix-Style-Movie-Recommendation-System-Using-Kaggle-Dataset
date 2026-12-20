@@ -18,7 +18,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 url = os.environ["DATABASE_URL"].replace("postgresql://", "postgresql+psycopg://", 1)
-engine = create_engine(url, pool_pre_ping=True)
+postgres = url.startswith("postgresql+psycopg://")
+options = dict(pool_size=3, max_overflow=1, pool_recycle=900,
+               connect_args={"sslmode": "require", "prepare_threshold": None}) if postgres else {}
+engine = create_engine(url, pool_pre_ping=True, **options)
 if engine.dialect.name == "sqlite":
 
     @event.listens_for(engine, "connect")
@@ -27,7 +30,11 @@ if engine.dialect.name == "sqlite":
 
 
 Session = sessionmaker(engine, expire_on_commit=False)
-Base = declarative_base()
+from sqlalchemy import MetaData
+from sqlalchemy.schema import CreateSchema
+Base = declarative_base(metadata=MetaData(schema="reelwise" if postgres else None))
+if postgres:
+    event.listen(Base.metadata, "before_create", CreateSchema("reelwise", if_not_exists=True))
 
 
 def now():

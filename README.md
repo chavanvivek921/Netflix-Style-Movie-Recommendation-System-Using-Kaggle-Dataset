@@ -4,7 +4,7 @@ FastAPI serves the discovery interface in frontend/public and the JSON API on on
 
 ## Render
 
-Commit these files at the repository root. In Render choose New → Blueprint, select the repository and review render.yaml before deploying. It requests a free web service and free PostgreSQL in Oregon. Verify free database availability and expiration before using it for long-term storage. Never commit credentials. The database connection and secure cookies are configured in the blueprint. Test /healthz for a positive movie count, then register and save a film.
+Render creates one free web service in Oregon. Set DATABASE_URL privately in Render to the Supabase Session pooler PostgreSQL URI (port 5432, URL-encoded password, sslmode=require). Never commit credentials. The backend creates tables under the reelwise schema. Use a dedicated database role with privileges on that schema and keep it outside the exposed Data API schemas. Verify /healthz, registration and the watchlist after deployment.
 
 The build uses bash scripts/build.sh to fetch three public Kaggle archives, preprocess data and fit sparse models. It requires network access, substantial memory and disk. If anonymous downloads fail, verify dataset access and archive names in scripts/download.py. An HTML challenge page cannot substitute for a ZIP. The full data build has not been validated on Render. Optional poster images require POSTER_BASE and permission to use the provider's images. Missing images use typography.
 
