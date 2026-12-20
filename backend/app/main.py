@@ -193,3 +193,13 @@ def activity(mid: int, u=Depends(current), db=Depends(database)):
         score=getattr(get(Rating), "score", 0),
         review=getattr(get(Rating), "review", ""),
     )
+
+
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+@app.get("/healthz")
+def health():
+    return {"movies": len(cards), "ready": bool(cards)}
+
+app.mount("/", StaticFiles(directory=Path(__file__).resolve().parents[2] / "frontend/public", html=True), name="web")

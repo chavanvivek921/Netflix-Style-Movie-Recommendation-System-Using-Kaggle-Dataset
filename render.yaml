@@ -1,0 +1,27 @@
+databases:
+  - name: reelwise-db
+    plan: free
+    region: oregon
+    ipAllowList: []
+services:
+  - type: web
+    name: reelwise-921
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: bash scripts/build.sh
+    startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: reelwise-db
+          property: connectionString
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: POSTER_BASE
+        value: https://image.tmdb.org/t/p/w500
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

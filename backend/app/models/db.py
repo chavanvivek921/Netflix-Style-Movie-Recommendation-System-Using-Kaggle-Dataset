@@ -17,7 +17,8 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from dotenv import load_dotenv
 
 load_dotenv()
-engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+url = os.environ["DATABASE_URL"].replace("postgresql://", "postgresql+psycopg://", 1)
+engine = create_engine(url, pool_pre_ping=True)
 if engine.dialect.name == "sqlite":
 
     @event.listens_for(engine, "connect")
@@ -121,3 +122,4 @@ class Feedback(Record):
     user_id = user()
     movie_id = movie()
     liked = Column(Boolean, nullable=False)
+

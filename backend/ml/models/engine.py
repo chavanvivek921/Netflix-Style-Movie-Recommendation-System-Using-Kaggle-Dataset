@@ -70,8 +70,8 @@ class Engine:
 
     def fit(self, r):
         n = len(self.films)
-        self.count = np.bincount(r.item, minlength=n)
-        sums = np.bincount(r.item, weights=r.rating, minlength=n)
+        self.count = np.bincount(r["item"], minlength=n)
+        sums = np.bincount(r["item"], weights=r.rating, minlength=n)
         self.avg = (sums + 30 * r.rating.mean()) / (self.count + 30)
         self.pop = 0.55 * scale(np.log1p(self.count)) + 0.45 * self.avg / 5
         self.trend = np.bincount(
@@ -82,7 +82,7 @@ class Engine:
         sample = r.loc[r.userId % 10 == 0]
         users = pd.factorize(sample.userId)[0]
         self.matrix = sp.csr_matrix(
-            (sample.rating.to_numpy(dtype="float32"), (users, sample.item)),
+            (sample.rating.to_numpy(dtype="float32"), (users, sample["item"])),
             shape=(len(np.unique(users)), n),
         )
         self.user_norm = normalize(self.matrix)
@@ -162,3 +162,4 @@ def dataset():
     return json.loads((OUT / "movies.json").read_text(encoding="utf8")), pd.read_csv(
         OUT / "ratings.csv", parse_dates=["timestamp"]
     )
+

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reelwise · Movie discovery</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><strong>◩ Reelwise</strong><nav><button data-view="Explore">Explore</button><button data-view="For you">For you</button><button data-view="My list">My list</button><button data-view="History">History</button></nav><button id="account">Sign in</button></header>
+<main><section id="feature" hidden></section>
+<div class="toolbar"><h2 id="heading">Explore</h2><input id="search" type="search" placeholder="Search movies" aria-label="Search movies" maxlength="120">
+<select id="genre" aria-label="Genre"><option value="">All genres</option></select>
+<select id="sort" aria-label="Sort movies"><option value="popular">Popular</option><option value="top">Top rated</option><option value="recent">Recently added</option><option value="trending">Trending in dataset</option></select>
+<select id="mode" aria-label="Recommendation method" hidden><option>Hybrid</option><option>Content</option><option>Collaborative</option><option>Popularity</option></select></div>
+<p id="status" role="status"></p><div class="grid" id="results"></div><button id="more" hidden>Load more</button>
+<footer>Historical catalogue · Ratings from MovieLens · Poster images from TMDB where available. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer></main>
+<dialog><button id="close" aria-label="Close">×</button><article></article></dialog><div role="alert" id="error"></div></body></html>
